@@ -65,6 +65,14 @@ jobs:
           name: dist
           path: dist
 
+      # A cancelled run leaves the key locked, and then every later run fails to lock it.
+      # Remove the key instead of only unlocking it, because this job tests locking a key that doesn't exist.
+      - name: Remove test-2 left by a cancelled run
+        uses: ./
+        with:
+          mode: unlock
+          key: test-2
+          remove_key_when_unlock: "true"
       - name: Check test-2
         uses: ./
         id: check
